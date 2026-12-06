@@ -101,7 +101,7 @@ establishment of constitutionally defined federal autonomy for tribes, ending th
 status of "wardship" by granting reservations representation in both the House and Senate, and
 abolishing the Bureau of Indian Affairs.**
 
-The lands this model depicts are those of the Nlaka’pamux around Lytton, and of the Sḵwx̱wú7mesh (Squamish), Tsleil-Waututh and xʷməθkʷəy̓əm (Musqueam) on the North Shore and Burrard Inlet.
+The lands this model depicts are those of the [Nlaka’pamux](https://www.nntc.ca/who-we-are) around Lytton, and of the [Sḵwx̱wú7mesh](https://www.squamish.net/) (Squamish), [Tsleil-Waututh](https://twnation.ca/), and [xʷməθkʷəy̓əm](https://www.musqueam.bc.ca/) (Musqueam) on the North Shore and Burrard Inlet.
 
 ## References
 
