@@ -8,23 +8,15 @@ Version v1.0.0 | GPL v3 or later | Author: Thomas Tuoti
 
 <sup>*The near miss as it runs: the 1941 lightning under 2021 weather, `fixed-seed?` on, seed 1, every third hour from the evening of day +1 to day +8. Watch the fires run in the afternoons and stall at night. Rendered by NetLogo 7.0.4.*</sup>
 
-![The two places after setup](info/place-north-shore-and-lytton.png)
-
-<sup>*North Shore (1941 fires), left, and Lytton (2021 fire), right, after setup: `fixed-seed?` on, seed 1, background fuels, 2026 fuel grid, ignitions none, other settings at their default. Rendered by Logos modeling software.*</sup>
-
-![One start spreading on flat ground in a steady wind](info/ellipse.png)
-
-![The 3D view of the North Shore, burning](info/view-3d-north-shore.png)
-
-<sup>*The 3D view of the same run: North Shore, the 1941 lightning under 2021 weather, `fixed-seed?` on, seed 1, tick 192, tilted. Rendered by Logos modeling software.*</sup>
-
-<sup>*A single start on flat ground: fuel type C-7, FFMC 90, BUI 80, wind 15 km/h blowing east, 100 m patches, 16 directions. Each square is a patch, colored by the hour in which fire reaches it; the blue ellipse is the shape the FBP System predicts after 4 hours. Nothing in it is random, so no seed applies. Drawn with matplotlib.*</sup>
-
 ## What it is
 
 In July 1941, thunderstorms after days of heat lit hundreds of fires around Vancouver; then the weather turned cool and wet, and the fires were out within days. In June 2021 an even hotter heatwave broke Canada's temperature record at Lytton. A fire started there on June 30 destroyed the village, and the weather after the heat stayed hot and dry.
 
 This model puts fire on the real ground of both places, 100 m to a patch, and lets it spread hour by hour under each summer's real weather (ERA5). It also lets you swap them: the 1941 lightning under the weather of 2021, and the reverse. It is built on Anderson and Chartrand (2026), "Extreme North American heatwaves in 1941 and 2021 drove widespread but contrasting impacts", *Communications Earth & Environment* 7:856, [doi:10.1038/s43247-026-04055-0](https://doi.org/10.1038/s43247-026-04055-0), and on the Canadian Forest Fire Behavior Prediction System and Fire Weather Index System.
+
+![One start spreading on flat ground in a steady wind](info/ellipse.png)
+
+<sup>*A single start on flat ground: fuel type C-7, FFMC 90, BUI 80, wind 15 km/h blowing east, 100 m patches, 16 directions. Each square is a patch, colored by the hour in which fire reaches it; the blue ellipse is the shape the FBP System predicts after 4 hours. Nothing in it is random, so no seed applies. Drawn with matplotlib.*</sup>
 
 **This is a teaching and research model, not a fire forecast.** It is not for planning or for any decision about real fires.
 
@@ -33,6 +25,10 @@ This model puts fire on the real ground of both places, 100 m to a patch, and le
 Every claim was fixed in advance and is reported as it came out, pass or fail (Info sections "What the runs gave" and "What is real, and what is a stand-in"):
 
 - **The weather after the heat did decide how much burned, but the other way round from the claim.** On the North Shore, the 1941 lightning (22 starts, 20 seeds) burned a median 5798 ha under 1941 weather and 2356 ha under 2021 weather: a ratio of 0.40, where the claim was at least 5. It is a finding about these weather series and this model, to be checked against the mapped 1941 fires, not a verdict on history.
+
+![The 3D view of the North Shore, burning](info/view-3d-north-shore.png)
+
+<sup>*The 3D view of the same run: North Shore, the 1941 lightning under 2021 weather, `fixed-seed?` on, seed 1, tick 192, tilted. Rendered by Logos modeling software.*</sup>
 
 - **Splices:** 1941 weather up to the hottest day and then 2021 burned 1.080 of the full 2021 area; 2021 then 1941 burned 2.331.
 
@@ -45,6 +41,10 @@ The model has no crown fire, spotting or fire-made wind (Info section "Limits").
 ## Run it
 
 You need [NetLogo](https://ccl.northwestern.edu/netlogo/) 7.0.4 (free) or the [Logos app](https://github.com/well-noted/Logos). Open `heatwave-fires.nlogox`, press `setup`, then `go`; one tick is one hour. It reads its terrain, fuels, and weather from the `data/` folder beside the model file (one subfolder per place, and `data/weather/`). The Info tab is inside the model file.
+
+![The two places after setup](info/place-north-shore-and-lytton.png)
+
+<sup>*North Shore (1941 fires), left, and Lytton (2021 fire), right, after setup: `fixed-seed?` on, seed 1, background fuels, 2026 fuel grid, ignitions none, other settings at their default. Rendered by Logos modeling software.*</sup>
 
 Settings to try first:
 
