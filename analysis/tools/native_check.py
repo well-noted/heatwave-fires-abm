@@ -1,14 +1,14 @@
 """Claim H10: the same numbers on Logos's native engine as in NetLogo 7.0.4, bit for bit.
 
-    python tools/native_check.py LOGOS-EXE OUT-DIR
+    python analysis/tools/native_check.py LOGOS-EXE OUT-DIR
 
 For each determinism set (h5b-lytton, h7-2021, h8-1941-then-2021), it runs the model's experiment
-`determinism-<set>` on the native engine (`LOGOS-EXE run determinism-<set> examples/heatwave-fires
+`determinism-<set>` on the native engine (`LOGOS-EXE run determinism-<set> <repository>
 --engine native --workers 1 --out OUT-DIR/<set>`) and compares its table.csv with NetLogo's table
-in research/heatwave-fires/runs/ by tools/same_numbers.py: every metric of every run, including
+in analysis/runs/ (made by run_claims.py) by same_numbers.py: every metric of every run, including
 rng-probe and grid-digest, must be the same number. Exits 1 on any difference.
 
-Written for the build VM (no cargo builds on the PC). Not run yet. Risks, from the spec's section 6:
+Not run yet. Risks:
 `exp` and `ln` must be fdlibm's (the engine's strict module), powers are written as exp(y ln x),
 and the model reads its data with the csv extension (csv:from-file), which the native engine must
 support or run through NetLogo.
@@ -17,8 +17,8 @@ import pathlib
 import subprocess
 import sys
 
-here = pathlib.Path(__file__).resolve().parents[1]
-RUNS = here.parents[1] / "research" / "heatwave-fires" / "runs"
+here = pathlib.Path(__file__).resolve().parents[1]  # analysis/
+RUNS = here / "runs"
 SETS = ["h5b-lytton", "h7-2021", "h8-1941-then-2021"]
 
 
@@ -27,7 +27,7 @@ def main():
     bad = 0
     for s in SETS:
         d = out / s
-        r = subprocess.run([exe, "run", f"determinism-{s}", str(here), "--engine", "native", "--workers", "1", "--out", str(d)])
+        r = subprocess.run([exe, "run", f"determinism-{s}", str(here.parent), "--engine", "native", "--workers", "1", "--out", str(d)])
         if r.returncode != 0:
             print(s, "native run failed")
             bad += 1

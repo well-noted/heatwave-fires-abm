@@ -1,7 +1,7 @@
 """Compare two BehaviorSpace tables of the same experiment, one from NetLogo and one from Logos's
 native engine: every metric of every run must be the same number (to the digits each prints).
 
-    python tools/same_numbers.py NETLOGO.csv NATIVE.csv
+    python analysis/tools/same_numbers.py NETLOGO.csv NATIVE.csv
 
 Runs are matched by their run number. Prints the number of runs and metrics compared and the first
 differences; exits 1 if there is any.

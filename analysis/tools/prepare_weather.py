@@ -8,7 +8,7 @@ on the sphere, ties to the first point in the list). Relative humidity is comput
 temperature and dewpoint with the saturation vapour pressure over water of the ECMWF IFS
 documentation (Tetens: 611.21 exp(17.502 T / (T + 240.97)), T in degrees C).
 
-    python -I prepare_weather.py <raw folder> <examples/heatwave-fires/data>
+    python -I prepare_weather.py <raw folder> <data folder>
 """
 import site
 
@@ -116,7 +116,7 @@ def main():
                 "error": ("A reanalysis, not observations: about 31 km resolution, so no valley winds or ridge gusts. "
                           "In 1941 far fewer observations were assimilated than in 2021 (claim H3 compares it with "
                           "stations). The point series are ERA5's nearest grid point to each requested location."),
-            }, {"by": "examples/heatwave-fires/tools/prepare_weather.py", "rows": n,
+            }, {"by": "analysis/tools/prepare_weather.py", "rows": n,
                 "weighting": "share of the world's 100 m patches nearest each grid point",
                 "output_sha256": hashlib.sha256(text.encode()).hexdigest()},
                 source_entries(manifest, keys), columns=[

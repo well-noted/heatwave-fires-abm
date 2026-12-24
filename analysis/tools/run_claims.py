@@ -1,7 +1,7 @@
-"""Run the model's BehaviorSpace experiments headless, one at a time, into research/heatwave-fires/runs/.
+"""Run the model's BehaviorSpace experiments headless, one at a time, into analysis/runs/.
 
-    python tools/run_claims.py [experiment ...]        (default: all of them, skipping tables already there)
-    python tools/run_claims.py --no-suppression        the H12 determinism sets on the build without suppression
+    python analysis/tools/run_claims.py [experiment ...]        (default: all of them, skipping tables already there)
+    python analysis/tools/run_claims.py --no-suppression        the determinism sets on the build without suppression
 """
 import os
 import pathlib
@@ -10,13 +10,14 @@ import subprocess
 import sys
 import time
 
-here = pathlib.Path(__file__).resolve().parents[1]
+here = pathlib.Path(__file__).resolve().parents[1]  # analysis/
+root = here.parent  # the repository
 sys.path.insert(0, str(here / "tools"))
 import nlrun  # noqa: E402
 from build_model import DET, R14, SETS  # noqa: E402
 
-RUNS = here.parents[1] / "research" / "heatwave-fires" / "runs"
-MODEL = here / "heatwave-fires.nlogox"
+RUNS = here / "runs"
+MODEL = root / "heatwave-fires.nlogox"
 
 
 def run(model, name, out):
@@ -44,7 +45,7 @@ def main():
         # throwaway copy beside it (so its data/ paths resolve) with that folder as the setting's value, and the
         # copy is removed afterwards; no local path is committed.
         folder = os.environ["HEATWAVE_INTERNAL_DATA"]
-        variant = here / "heatwave-fires-r14.tmp.nlogox"
+        variant = root / "heatwave-fires-r14.tmp.nlogox"
         subprocess.run([sys.executable, str(here / "tools" / "build_model.py"), "--out", str(variant)],
                        check=True, env=dict(os.environ, HEATWAVE_INTERNAL_DATA=folder))
         try:
@@ -64,7 +65,7 @@ def main():
         return
     if "--no-suppression" in sys.argv:
         # beside the model, so its data/ paths resolve; removed afterwards
-        variant = here / "heatwave-fires-nosupp.tmp.nlogox"
+        variant = root / "heatwave-fires-nosupp.tmp.nlogox"
         subprocess.run([sys.executable, str(here / "tools" / "build_model.py"), "--no-suppression", str(variant)], check=True)
         try:
             for n in DET:

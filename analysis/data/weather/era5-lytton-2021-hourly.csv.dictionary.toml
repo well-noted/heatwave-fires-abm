@@ -7,7 +7,7 @@ license = "CC BY 4.0 (Copernicus Climate Change Service): Hersbach, H. et al. (2
 error = "A reanalysis, not observations: about 31 km resolution, so no valley winds or ridge gusts. In 1941 far fewer observations were assimilated than in 2021 (claim H3 compares it with stations). The point series are ERA5's nearest grid point to each requested location."
 
 [derived]
-by = "examples/heatwave-fires/tools/prepare_weather.py"
+by = "analysis/tools/prepare_weather.py"
 rows = 3672
 weighting = "share of the world's 100 m patches nearest each grid point"
 output_sha256 = "0e0f8b723e76785d97f625420c7b87ed644d93fb16910fce29cb74cf546ff79a"

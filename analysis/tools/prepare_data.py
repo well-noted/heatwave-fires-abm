@@ -1,16 +1,17 @@
 """Copy the saved run tables and the weather files the notebook reads into analysis/data/ and write the
-data dictionaries. Run once from the repository root:  python -I examples/heatwave-fires/analysis/tools/prepare_data.py
+data dictionaries. Run once from the repository root:  python -I analysis/tools/prepare_data.py
+(after analysis/tools/run_claims.py has written the tables into analysis/runs/).
 The run tables are copied unchanged except for the second line, where the local path of the model is
 replaced by its path in the repository."""
 import pathlib
 import shutil
 
-here = pathlib.Path(__file__).resolve().parents[1]
-ex = here.parent
-runs = ex.parents[1] / "research" / "heatwave-fires" / "runs"
+here = pathlib.Path(__file__).resolve().parents[1]  # analysis/
+ex = here.parent  # the repository
+runs = here / "runs"
 data = here / "data"
 (data / "weather").mkdir(parents=True, exist_ok=True)
-MODEL = "examples/heatwave-fires/heatwave-fires.nlogox"
+MODEL = "heatwave-fires.nlogox"
 
 RUNS = {
     "h6-1941": "North Shore, the 22 starts of 1941 under 1941 weather (ERA5), design's day 0. Claim set H6.",
@@ -39,7 +40,7 @@ COLS = {
     "caught-count": "Fires crews caught", "largest-fire-ha": "Largest fire, hectares", "median-fire-ha": "Median fire size, hectares",
     "stopped-share": "Share of held fires that gained no patch between day +5 00:00 and day +6 00:00",
     "fire-sizes": "List of each fire's size in hectares", "grid-digest": "[count, sum, weighted sum] of the arrival times: a check that two runs are identical",
-    "bui-branch-hours": "Hours the buildup index used the DMC > 0.4 DC branch (0)",
+    "bui-branch-hours": "Run hours in which DMC was above 0.4 DC (the second branch of the BUI equation), summed over the three weather passes of setup",
     "lytton-metrics": "Lytton runs only: [burned ha, mapped perimeter ha, burned inside the perimeter ha, Sorensen overlap, hours until the village is reached (-1: never), share of the perimeter that cannot burn, meters the start moved]",
     "day-0": "Which day is day 0: the design's (1941-07-16 and 2021-06-29) or each window's own hottest day",
     "weather-source": "Where temperatures and rain came from: ERA5 or the Vancouver airport's daily records (shape through the day, humidity and wind stay ERA5's)",
@@ -55,7 +56,7 @@ for name, what in RUNS.items():
     cols = [c.strip('"') for c in cols]
     out = [f"# Data dictionary for {name}.csv", f'name = "{name}.csv"', f'what = "{what}"',
            'source = "Headless BehaviorSpace runs of heatwave-fires.nlogox in NetLogo 7.0.4 (run 2026-11-15 and 2026-11-16), one run per seed, seeds 1 to 20 (Lytton: one deterministic run)."',
-           f'made_by = "tools/run_claims.py; copied from research/heatwave-fires/runs/{name}.csv with only the model path on line 2 shortened"',
+           'made_by = "analysis/tools/run_claims.py; only the model path on line 2 of the table was shortened"',
            'license = "GPL-3.0-or-later, same as the model (Copyright 2026 Thomas Tuoti). The runs read ERA5 weather (CC BY 4.0, Copernicus Climate Change Service), the Copernicus GLO-30 elevation, the 2026 national fuel grid of Natural Resources Canada and other inputs credited in the model\'s Info; this table holds only run results."',
            'error = "Simulation output, not a measurement: one run per seed (seeds 1 to 20), and only the place of the lightning is random, so the same seed and settings give the same numbers; Lytton is one deterministic run. The uncertainty of the inputs is stated in the dictionaries of the input data."',
            'credit = "Contains modified Copernicus Climate Change Service information 2026. Fuel grid: Natural Resources Canada, 2026 national FBP fuel grid (the 2014b grid is internal-use and none of its results are in this file)."',

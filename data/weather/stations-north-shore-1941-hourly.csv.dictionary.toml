@@ -7,7 +7,7 @@ license = "ECCC Data Servers End-use Licence v2.1.1 (https://eccc-msc.github.io/
 error = "A station's day stands for the whole window. Days missing at the station keep ERA5's values: temperature on 1 days, precipitation on 1 days. The hourly shapes, humidity and wind are ERA5's, so this is not an independent weather series."
 
 [derived]
-by = "examples/heatwave-fires/tools/prepare_station_weather.py"
+by = "analysis/tools/prepare_station_weather.py"
 rows = 3672
 station = "1108447"
 days_missing_temperature = 1

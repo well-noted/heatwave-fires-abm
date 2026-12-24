@@ -8,7 +8,7 @@ license = "Open Government Licence - British Columbia (https://www2.gov.bc.ca/go
 error = "The point is given to 1e-4 degrees (about 10 m); how it was located is not stated."
 
 [derived]
-by = "examples/heatwave-fires/tools/prepare_world.py"
+by = "analysis/tools/prepare_world.py"
 rows = 1
 output_sha256 = "5c325608cd602a28f210c98a2db09fd1c5eb6346fa361f9662ecbcd4cc665336"
 

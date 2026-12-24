@@ -8,7 +8,7 @@ license = "Open Government Licence - Canada (https://open.canada.ca/en/open-gove
 error = "Accuracy is not stated in the dataset record. The grid is a national product from forest inventory (SCANFI) and rules; slash (S-1 to S-3) and C-6 are not represented; code 13 is vegetation with no effective FBP match (see [codes]). EPSG:3978 (NAD83) was taken as WGS 84, about 1 m apart here. Majority resampling to 100 m drops small patches."
 
 [derived]
-by = "examples/heatwave-fires/tools/prepare_world.py"
+by = "analysis/tools/prepare_world.py"
 resampling = "majority of source cells (pixel-is-area centers, EPSG:3978 to UTM 10N through lcc.py and utm.py) inside each patch, ties to the lowest code"
 output_sha256 = "43ea09a614704eac5e7cd367a6a1fcf5eb5ab246923636475ff80dac7625129c"
 

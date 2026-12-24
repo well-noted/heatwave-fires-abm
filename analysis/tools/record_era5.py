@@ -45,7 +45,7 @@ def main():
         month = month.replace("-", ", ")
         two = "-tp-t2m-" in f.name
         manifest[f"era5-ensemble/{f.name}"] = _entry(f, "cds.climate.copernicus.eu reanalysis-era5-single-levels {product_type: [ensemble_members], "
-            ("variable: [2m_temperature, total_precipitation], " if two else "variable: [2m_temperature, 2m_dewpoint_temperature, 10m_u_component_of_wind, 10m_v_component_of_wind, total_precipitation], ")
+            + ("variable: [2m_temperature, total_precipitation], " if two else "variable: [2m_temperature, 2m_dewpoint_temperature, 10m_u_component_of_wind, 10m_v_component_of_wind, total_precipitation], ")
             + f"year: [{year}], month: [{month}], all days, time: 00:00 to 21:00 every 3 h, " + area, cdsl)
     for f in sorted((raw / "era5-orography").glob("*.nc")) if (raw / "era5-orography").is_dir() else []:
         manifest[f"era5-orography/{f.name}"] = _entry(f, "cds.climate.copernicus.eu reanalysis-era5-single-levels {product_type: [reanalysis], "

@@ -8,7 +8,7 @@ license = "Open Government Licence - British Columbia (https://www2.gov.bc.ca/go
 error = "Not stated in the layer; final perimeters are mapped from aerial survey or imagery and include unburned islands."
 
 [derived]
-by = "examples/heatwave-fires/tools/prepare_world.py"
+by = "analysis/tools/prepare_world.py"
 rasterizing = "patch center inside the polygon"
 output_sha256 = "65cdf8a5385d188946411189873c932a27e15e4105e497a8828fea139bd92703"
 

@@ -7,7 +7,7 @@ license = "ECCC Data Servers End-use Licence v2.1.1 (https://eccc-msc.github.io/
 error = "Station observations as archived, with ECCC's quality flags; 1941 stations were read by observers once or twice a day; station moves between the two years are noted in the description."
 
 [derived]
-by = "examples/heatwave-fires/tools/prepare_stations.py"
+by = "analysis/tools/prepare_stations.py"
 rows = 1989
 output_sha256 = "bc5772d08b8c0e39b985712f8d32d0e03f83fda11551084605d6c4f2f29c11d1"
 

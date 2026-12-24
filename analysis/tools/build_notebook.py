@@ -1,4 +1,5 @@
-"""Build analysis/heatwave-fires-analysis.ipynb (without outputs); run it with _coord nbrun.py afterwards."""
+"""Build analysis/heatwave-fires-analysis.ipynb (without outputs); run it from analysis/ afterwards, for example with
+jupyter nbconvert --to notebook --execute --inplace heatwave-fires-analysis.ipynb"""
 import pathlib
 
 import nbformat as nbf
@@ -277,7 +278,7 @@ md(r"The weather after day 0 is what moves the total: the splice that ends in 19
 md(r"""
 ## 5. Lytton 2021
 
-**Claim.** On the 2026 fuel grid, the run burned 8887 ha, and only 29 ha of them are inside the mapped perimeter (83,607 ha): the fuels inside the perimeter are mostly mapped as ground that no longer burns, so the test cannot succeed. The 2014b-grid row (148,504 ha, 1.78 times the mapped area; 85% of the perimeter burned; overlap 0.61; village reached 1.4 hours after the start) comes from the internal-use grid and is not recomputed here.
+**Claim.** On the 2026 fuel grid, the run burned 8887 ha, and only 29 ha of them are inside the mapped perimeter (83,607 ha): so the run does not reproduce the mapped fire. About 27% of the ground inside the perimeter is mapped as ground that no longer burns on that grid; why the run stays small on the rest is not established. The 2014b-grid row (148,504 ha, 1.78 times the mapped area; 85% of the perimeter burned; overlap 0.61; village reached 1.4 hours after the start) comes from the internal-use grid and is not recomputed here.
 """)
 code(r"""
 lm = R["h5b-lytton"].iloc[0]["lytton-metrics"]
@@ -293,7 +294,7 @@ ax.barh(["mapped perimeter", "burned (model)", "burned inside the perimeter"], [
 ax.set_xlabel("Hectares"); ax.set_title("Lytton, 2026 fuel grid, 2021 weather", loc="left", fontsize=10)
 fig.tight_layout()
 """)
-md(r"On the 2026 grid the model's fire is a small fraction of the mapped one, almost all outside it, which is why the Info reports this test as not testable on that grid and does not tune it.")
+md(r"On the 2026 grid the model's fire is a small fraction of the mapped one, almost all outside it, The Info reports this as a test that did not fit, and does not tune it. Unburnable ground covers about 27% of the perimeter, so it is not the whole explanation by itself.")
 
 # ---------------------------------------------------------------- 6 temperatures
 md(r"""
@@ -325,7 +326,7 @@ md(r"The reanalysis is cooler than the valley-floor stations on almost every day
 md(r"""
 ## 7. Initial attack (the `suppression?` switch)
 
-**Claim.** Crews reach each fire `attack-hours` after it starts and catch it if it is no larger than `catch-ha` (both assumptions). The Info reports: it caught at least one fire in every seed under 1941 weather, and it caught every fire under 2021 weather, the opposite of the claim made in advance (which expected the 2021 summer to be harder to fight).
+**Claim.** Crews reach each fire `attack-hours` after it starts and catch it if it is no larger than `catch-ha` (both assumptions). The Info reports: it caught at least one fire in every seed under 1941 weather, and under 2021 weather it caught every fire in 13 of 20 seeds, with a median of 100% of the fires caught, the opposite of the claim made in advance (which expected the 2021 summer to be harder to fight).
 """)
 code(r"""
 s41, s21 = R["h11-supp-1941"], R["h11-supp-2021"]
@@ -349,7 +350,7 @@ for i, (lab, d, c) in enumerate((("1941 weather", s41, C41), ("2021 weather", s2
 ax.set_xticks([0, 1], ["1941 weather", "2021 weather"]); ax.set_ylabel("Share of held fires caught"); ax.set_ylim(-0.05, 1.05)
 fig.tight_layout()
 """)
-md(r"In 2021's weather the fires are small by the time crews arrive and nearly all are caught; in 1941's they have grown past the catch size in most seeds. That is the opposite of what the claim expected, and the Info reports it as such.")
+md(r"In 2021's weather the fires are small by the time crews arrive and nearly all are caught; in 1941's most have grown past the catch size. That is the opposite of what the claim expected, and the Info reports it as such.")
 
 # ---------------------------------------------------------------- check
 md("## Check against the Info")
@@ -386,8 +387,9 @@ check("Lytton, 2026 grid: inside the mapped perimeter", "29 ha", f"{v['burned in
 check("Lytton: mapped perimeter", "83,607 ha", f"{v['mapped perimeter (ha)']:,.0f} ha", v["mapped perimeter (ha)"] == 83607)
 check("ERA5 cold at Lytton", "about 7 degrees", f"{j['mean difference'].mean():.1f} (daily mean temperature, 2021)", near(j["mean difference"].mean(), 7, 0.5))
 check("Attack caught at least one fire in every seed (1941 weather)", "every seed", f"{int((s41['caught-count'] >= 1).sum())} of 20", bool((s41["caught-count"] >= 1).all()))
-check("Attack caught every fire under 2021 weather", "every fire", f"every held fire caught in {int((s21['caught-count'] == s21['held-count']).sum())} of 20 seeds; median share {share(s21).median():.3f}",
-      bool((s21["caught-count"] == s21["held-count"]).all()))
+check("Attack caught every fire under 2021 weather", "13 of 20 seeds; median 100%", f"every held fire caught in {int((s21['caught-count'] == s21['held-count']).sum())} of 20 seeds; median share {share(s21).median():.3f}",
+      int((s21["caught-count"] == s21["held-count"]).sum()) == 13 and share(s21).median() == 1.0)
+check("Lytton, 2026 grid: share of the perimeter that cannot burn", "about 27%", f"{v['share of the perimeter that cannot burn on this grid']:.1%}", near(v["share of the perimeter that cannot burn on this grid"], 0.27, 0.005))
 res = pd.DataFrame(checks, columns=["Number", "Info says", "Computed", "Result"])
 print(res["Result"].value_counts().to_dict())
 res

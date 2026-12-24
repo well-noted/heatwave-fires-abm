@@ -3,7 +3,7 @@ land cover (majority of ESA WorldCover cells), the Lytton Creek fire's perimeter
 and the BC Wildfire Service's 1941 fire perimeters. One value per 100 m patch, in WGS 84 / UTM
 zone 10N, written as ESRI ASCII grids (with .prj) and CSV tables, each with a <file name>.dictionary.toml (elevation.asc.dictionary.toml).
 
-    python -I prepare_world.py <raw folder> <examples/heatwave-fires/data>
+    python -I prepare_world.py <raw folder> <data folder>
 
 The raw folder is outside the repository (fetch_open.py fills it, with manifest.json beside it).
 Run with -I; the user's site-packages are added explicitly so numpy, tifffile and shapely load.
@@ -289,7 +289,7 @@ def main():
     perims_1941 = json.loads((raw / "bcws-perimeters" / "1941-both-windows.geojson").read_text())["features"]
     lytton_perim = json.loads((raw / "bcws-perimeters" / "K71086-2021.geojson").read_text())["features"][0]
     lytton_origin = json.loads((raw / "bcws-incidents" / "K71086-2021.geojson").read_text())["features"][0]
-    by = "examples/heatwave-fires/tools/prepare_world.py"
+    by = "analysis/tools/prepare_world.py"
     summary = {}
     for world, box in WORLDS.items():
         out = out_root / world
@@ -306,7 +306,7 @@ def main():
                             f"Copernicus GLO-30 cells whose centers fall in the patch ({cmin} to {cmax} cells), in meters "
                             "to the centimeter. Row 1 is the north edge. GLO-30 is a surface model (2011 to 2015): in "
                             "forest it is the top of the canopy, not the ground, which adds slope at forest edges. The fire "
-                            "model takes slope from this grid by Horn's rule with edge estimates (fire-spread-spec.md, "
+                            "model takes slope from this grid by Horn's rule with edge estimates ("
                             f"section 4): percent slope here ranges from {gs.min():.1f} to {gs.max():.1f}, mean {gs.mean():.1f}."),
             "source": "Copernicus DEM GLO-30 Public (produced by DLR and Airbus, provided under COPERNICUS by the European Union and ESA)",
             "format": "ESRI ASCII grid",

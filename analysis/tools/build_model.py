@@ -1,21 +1,18 @@
-"""Build heatwave-fires.nlogox from src/: code.nls (with the move tables of the fire-spread reference
-script appended), info-body.md, and the widgets and experiments below.
+"""Build heatwave-fires.nlogox from src/: code.nls (with the generated move tables appended),
+info-body.md, and the widgets and experiments below. Run it from the repository root.
 
-    python tools/build_model.py                    the model
-    python tools/build_model.py --no-suppression OUT.nlogox
+    python analysis/tools/build_model.py                    the model
+    python analysis/tools/build_model.py --no-suppression OUT.nlogox
                                                    the same model with the suppression code removed (claim H12)
 """
-import math
 import os
 import pathlib
 import re
 import sys
 from xml.sax.saxutils import escape, quoteattr
 
-here = pathlib.Path(__file__).resolve().parents[1]
-src = here / "src"
-sys.path.insert(0, str(here.parents[1] / "research" / "heatwave-fires" / "fixtures"))
-import fire_spread_ref as ref  # noqa: E402
+root = pathlib.Path(__file__).resolve().parents[2]  # the repository
+src = root / "src"
 
 
 def read(name):
@@ -23,20 +20,13 @@ def read(name):
 
 
 def move_tables():
-    """moves-8, moves-16 and moves-32: [dx dy-north length ux uy den parts], parts [[dcol drow-south weight] ...],
-    in the reference script's order and numbers (spec, section 5.2)."""
-    out = []
-    for n in (8, 16, 32):
-        items = []
-        for dx, dy in ref.moves(n):
-            parts, den = ref.crossing(dx, dy)
-            k = float(dx * dx + dy * dy)
-            norm = math.sqrt(k)
-            ux, uy = dx / norm, (0 - dy) / norm
-            ps = " ".join(f"[{pc} {pr} {w}]" for (pc, pr), w in parts)
-            items.append(f"(list {dx} {0 - dy} (cell-size * {repr(norm)}) {repr(ux)} {repr(uy)} {float(den)!r} [{ps}])")
-        out.append(f"to-report moves-{n}\n  report (list\n    " + "\n    ".join(items) + "\n  )\nend\n")
-    return "\n;; ---------------------------------------------------------------- move tables (generated)\n\n" + "\n".join(out)
+    """The generated block moves-8, moves-16 and moves-32, taken unchanged from the model file in the repository.
+    Each entry is [dx dy-north length ux uy den parts], with parts [[dcol drow-south weight] ...]: the steps
+    along which fire can travel and the cells each step crosses. The tables do not depend on any setting."""
+    doc = (root / "heatwave-fires.nlogox").read_text(encoding="utf-8").replace("\r\n", "\n")
+    code = doc.split("<code><![CDATA[", 1)[1].split("]]></code>", 1)[0]
+    start = code.index("\n;; ---------------------------------------------------------------- move tables (generated)")
+    return code[start:code.index("; @widget-color")]
 
 
 def model_code(suppression=True):
@@ -154,7 +144,7 @@ WEATHERS = ["2021", "1941", "1941 then 2021", "2021 then 1941"]
 IGNITIONS = ["1941 lightning", "2021 Lytton start", "both", "none (click your own)"]
 SOURCES = ["ERA5", "station records"]
 DAY0S = ["the design's (Lytton's peak)", "each window's own peak"]
-# The committed default is the relative name. tools/run_claims.py --2014b builds a throwaway copy of the model with
+# The committed default is the relative name. analysis/tools/run_claims.py --2014b builds a throwaway copy of the model with
 # HEATWAVE_INTERNAL_DATA set to the folder that holds the internal grids, so no local path is ever committed.
 INTERNAL = os.environ.get("HEATWAVE_INTERNAL_DATA", "internal-data")
 FUELS = ["2026 grid", "2014b pre-fire grid (internal)"]
@@ -331,4 +321,4 @@ if __name__ == "__main__":
     elif "--no-suppression" in sys.argv:
         build(sys.argv[sys.argv.index("--no-suppression") + 1], suppression=False)
     else:
-        build(here / "heatwave-fires.nlogox")
+        build(root / "heatwave-fires.nlogox")

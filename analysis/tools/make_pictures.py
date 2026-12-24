@@ -1,6 +1,6 @@
 """Make the Info tab's pictures from seeded NetLogo 7.0.4 runs (headless; export-view).
 
-    python tools/make_pictures.py WORK-DIR
+    python analysis/tools/make_pictures.py WORK-DIR
 
 WORK-DIR is any scratch folder (emptied first). Writes to info/:
   near-miss.png   North Shore, the 1941 lightning under 2021 weather, seed 1, at day +6 (hour 192);
@@ -18,12 +18,13 @@ from xml.sax.saxutils import escape
 
 from PIL import Image, ImageDraw, ImageFont
 
-here = pathlib.Path(__file__).resolve().parents[1]
+here = pathlib.Path(__file__).resolve().parents[1]  # analysis/
+root = here.parent  # the repository
 sys.path.insert(0, str(here / "tools"))
 import nlrun  # noqa: E402
 from build_model import DEFAULTS, PLACES, value  # noqa: E402
 
-INFO = here / "info"
+INFO = root / "info"
 
 
 def font(size):
@@ -49,7 +50,7 @@ def experiment(name, go, ticks, **over):
 def run(work, name, go, ticks, **over):
     xml = '<?xml version="1.0" encoding="utf-8"?><experiments>' + experiment(name, go, ticks, **over) + "</experiments>"
     (work / f"{name}.xml").write_text(xml, encoding="utf-8")
-    r = nlrun.run(str(here / "heatwave-fires.nlogox"), name, str(work / f"{name}.csv"), str(work / f"{name}.xml"), timeout=3600)
+    r = nlrun.run(str(root / "heatwave-fires.nlogox"), name, str(work / f"{name}.csv"), str(work / f"{name}.xml"), timeout=3600)
     if r.returncode != 0:
         sys.exit(f"{name} failed\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}")
 
@@ -97,8 +98,8 @@ def ellipse_picture():
     from matplotlib.colors import BoundaryNorm, ListedColormap
     from matplotlib.patches import Patch
 
-    fix = here.parents[1] / "research" / "heatwave-fires" / "fixtures"
-    rows = [[None if v == "" else float(v) for v in line.split(",")] for line in (fix / "S1-flat-wind-n16.csv").read_text().splitlines()]
+    fix = here / "data"
+    rows = [[None if v == "" else float(v) for v in line.split(",")] for line in (fix / "fixture-S1-flat-wind-n16.csv").read_text().splitlines()]
     n = len(rows)
     mid = n // 2  # the start patch: row and column 10
     hours = 10
@@ -109,15 +110,18 @@ def ellipse_picture():
     edges = [(c - mid - 0.5) / 10.0 for c in range(n + 1)]  # km from the start, 0.1 km per patch
     ax.pcolormesh(edges, [-e for e in edges], grid, cmap=ListedColormap(colors), norm=BoundaryNorm(list(range(hours + 1)), hours),
                   edgecolors="white", linewidth=0.3)
-    sys.path.insert(0, str(fix))
-    import fire_spread_ref as ref
-    st = ref.fbp_cell(ref.FUELS[1], 90.0, 80.0, 15.0, 0.0, 0.0, 0.0)
-    xs, ys = [], []
-    for k in range(361):
-        a = math.radians(k)
-        rr = ref.rate(st, math.cos(a), math.sin(a)) * 240 / 1000.0  # km reached in 240 minutes
-        xs.append(rr * math.cos(a))
-        ys.append(rr * math.sin(a))
+    # the FBP ellipse after 240 minutes, for C-7 (a 45, b 0.0305, c 2.0, q 0.85, BUI0 106): head and back rates
+    # from the ISI with and against the wind, and the length-to-breadth ratio; the start is on the long axis
+    ffmc, bui, wind = 90.0, 80.0, 15.0
+    m = 147.2 * (101 - ffmc) / (59.5 + ffmc)
+    ff = 91.9 * math.exp(-0.1386 * m) * (1 + m ** 5.31 / 4.93e7)
+    be = math.exp(50 * math.log(0.85) * (1 / bui - 1 / 106.0))
+    head, back = (45.0 * (1 - math.exp(-0.0305 * 0.208 * math.exp(k * 0.05039 * wind) * ff)) ** 2.0 * be for k in (1, -1))
+    lb = 1 + 8.729 * (1 - math.exp(-0.030 * wind)) ** 2.155
+    long_half = (head + back) / 2 * 240 / 1000.0  # km
+    center = (head - back) / 2 * 240 / 1000.0
+    xs = [center + long_half * math.cos(math.radians(k)) for k in range(361)]
+    ys = [long_half / lb * math.sin(math.radians(k)) for k in range(361)]
     ax.plot(xs, ys, color="#1f4fbf", linewidth=2.2)
     ax.plot([0], [0], marker="*", color="black", markersize=13)
     ax.annotate("", xy=(0.0, 0.52), xytext=(-0.45, 0.52), arrowprops=dict(arrowstyle="-|>", color="#222222", lw=2))

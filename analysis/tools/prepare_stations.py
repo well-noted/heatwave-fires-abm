@@ -1,7 +1,7 @@
 """Write data/weather/stations-daily.csv from the ECCC daily climate downloads (MSC GeoMet API): one
 row per station and day, April 1 to August 31 of 1941 and 2021, with its dictionary.
 
-    python -I prepare_stations.py <raw folder> <examples/heatwave-fires/data>
+    python -I prepare_stations.py <raw folder> <data folder>
 """
 import hashlib
 import json
@@ -63,7 +63,7 @@ def main():
         "units": "see columns",
         "license": LICENSE,
         "error": "Station observations as archived, with ECCC's quality flags; 1941 stations were read by observers once or twice a day; station moves between the two years are noted in the description.",
-    }, {"by": "examples/heatwave-fires/tools/prepare_stations.py", "rows": len(lines) - 1,
+    }, {"by": "analysis/tools/prepare_stations.py", "rows": len(lines) - 1,
         "output_sha256": hashlib.sha256(text.encode()).hexdigest()},
         source_entries(manifest, keys),
         columns=[{"name": n, "type": t, "unit": u, "description": d} if u else {"name": n, "type": t, "description": d}

@@ -8,7 +8,7 @@ license = "Open Government Licence - British Columbia (https://www2.gov.bc.ca/go
 error = "Not stated in the layer. 1941 perimeters were mapped by the Forest Service of the day, by methods not recorded here; some records carry a 2007 load date in FIRE_DATE (a data-entry date, not the fire's). Patches are inside if their centers are."
 
 [derived]
-by = "examples/heatwave-fires/tools/prepare_world.py"
+by = "analysis/tools/prepare_world.py"
 rows = 6
 output_sha256 = "14bbb4a93ee72ee829d00d7270676e6b6502daac686ecd14740537ee100c7e27"
 

@@ -1,5 +1,5 @@
 """Write data/weather/stations-<world>-<year>-hourly.csv, the station-driven weather of claim H7c
-(research/heatwave-fires/design.md, addendum 2), from the ERA5 hourly files and the ECCC daily records.
+from the ERA5 hourly files and the ECCC daily records.
 
 Per local standard day (UTC - 8):
 - temperature: ERA5's hourly temperature rescaled linearly so its minimum and maximum are the station's;
@@ -8,7 +8,7 @@ Per local standard day (UTC - 8):
 - wind: ERA5's, unchanged.
 A missing station value leaves that day's ERA5 values for that variable.
 
-    python -I prepare_station_weather.py <raw folder> <examples/heatwave-fires/data>
+    python -I prepare_station_weather.py <raw folder> <data folder>
 """
 import csv
 import datetime as dt
@@ -97,7 +97,7 @@ def main():
                 "error": (f"A station's day stands for the whole window. Days missing at the station keep ERA5's values: "
                           f"temperature on {miss_t} days, precipitation on {miss_p} days. The hourly shapes, humidity and "
                           "wind are ERA5's, so this is not an independent weather series."),
-            }, {"by": "examples/heatwave-fires/tools/prepare_station_weather.py", "rows": len(new),
+            }, {"by": "analysis/tools/prepare_station_weather.py", "rows": len(new),
                 "station": cid, "days_missing_temperature": miss_t, "days_missing_precipitation": miss_p,
                 "era5_input_sha256": hashlib.sha256((out / era_name).read_bytes()).hexdigest(),
                 "output_sha256": hashlib.sha256(text.encode()).hexdigest()},

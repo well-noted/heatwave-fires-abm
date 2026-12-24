@@ -32,7 +32,7 @@ Every claim was fixed in advance and is reported as it came out, pass or fail (I
 
 - **Splices:** 1941 weather up to the hottest day and then 2021 burned 1.080 of the full 2021 area; 2021 then 1941 burned 2.331.
 
-- **Lytton, 2021 (one run, one grid each):** on the 2026 fuel grid the run burned 8887 ha, with only 29 ha inside the mapped perimeter, so that test can't succeed. On the 2014b pre-fire grid it burned 148,504 ha, 1.78 times the mapped 83,607 ha.
+- **Lytton, 2021 (one run, one grid each):** on the 2026 fuel grid the run burned 8887 ha, with only 29 ha inside the mapped perimeter, so it does not reproduce the mapped fire (about 27% of the perimeter is mapped as ground that no longer burns on that grid; why the run stays small on the rest is not established). On the 2014b pre-fire grid it burned 148,504 ha, 1.78 times the mapped 83,607 ha.
 
 - **Initial attack** (`suppression?`, off in every other run): under 2021 weather it caught every fire in 13 of 20 seeds, with a median of 100% of the fires caught, the opposite of the claim made in advance.
 
@@ -60,9 +60,15 @@ The near miss: North Shore, the 1941 lightning, weather `2021`, then the same wi
 
 The `fuel-source` setting can name the Canadian Forest Service's 2014b pre-fire fuel grid, which is internal use only and not distributed with this repository. Without it, the model reads the 2026 grid and `fuel-source-used` says so.
 
+## Model description
+
+[`ODD.md`](ODD.md) describes the model in full, following the ODD (Overview, Design concepts, Details) protocol.
+
 ## Analysis notebook
 
 `analysis/heatwave-fires-analysis.ipynb` recomputes the numbers in the Info from the shipped run data. It opens in Jupyter or in the Notebooks tab of the [Logos app](https://github.com/well-noted/Logos). The data are in `analysis/data/`, each file with a `.dictionary.toml`.
+
+The model file is built from `src/` with `python analysis/tools/build_model.py`. `python analysis/tools/run_claims.py` reruns the experiments headless in NetLogo 7.0.4 into `analysis/runs/` (set `NETLOGO_HOME` and `JAVA_HOME` first).
 
 ## Data and credits
 
@@ -77,7 +83,7 @@ Each data set has a dictionary file in `data/` giving its source and license. Th
 | Land cover | ESA WorldCover 2021 | CC BY 4.0 |
 | Fires | BC Wildfire Service historical fire perimeters and incident locations | Open Government Licence - British Columbia |
 | Stations | Environment and Climate Change Canada | ECCC Data Servers End-use Licence |
-| First Nations | Indigenous Services Canada, First Nations Location | Open Government Licence - Canada |
+| First Nations (used only to name communities; no data file is in this repository) | Indigenous Services Canada, First Nations Location | Open Government Licence - Canada |
 
 The full list is in the Info and in the References below.
 
@@ -133,7 +139,7 @@ Anderson, S. and Chartrand, S. M. (2026). Extreme North American heatwaves in 19
 
 ## License
 
-Copyright 2026 Thomas Tuoti. The model (its code, its Info tab, its notes, its pictures, and its documentation) is free software under the GNU General Public License, version 3 or (at your option) any later version; see `LICENSE.md`. The data sets keep their own licenses, listed above.
+Copyright 2026 Thomas Tuoti. The model (its code, its Info tab, its notes, its pictures, and its documentation) is free software under the GNU General Public License, version 3 or (at your option) any later version; see `LICENSE` (the copyright and license notice, with a link to the full license text). The data sets keep their own licenses, listed above.
 
 ## Contact and issues
 

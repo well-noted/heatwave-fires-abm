@@ -8,7 +8,7 @@ license = "Open Government Licence - British Columbia (https://www2.gov.bc.ca/go
 error = "Not stated in the layer. 1941 perimeters were mapped by the Forest Service of the day, by methods not recorded here; some records carry a 2007 load date in FIRE_DATE (a data-entry date, not the fire's). Patches are inside if their centers are."
 
 [derived]
-by = "examples/heatwave-fires/tools/prepare_world.py"
+by = "analysis/tools/prepare_world.py"
 rasterizing = "patch center inside the polygon"
 output_sha256 = "f5bc72b1c8ce39a4a28b3883ad5f8b320e1ba776b3b223fe6445a044689e6e55"
 

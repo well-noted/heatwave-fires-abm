@@ -22,7 +22,7 @@ VARIABLES = ["2m_temperature", "2m_dewpoint_temperature", "10m_u_component_of_wi
              "10m_v_component_of_wind", "total_precipitation"]
 
 # North, West, South, East: the windows' boxes padded by one 0.25-degree cell (design note, section 3;
-# fire-spread-spec section 8). The data dictionaries repeat these.
+# the model). The data dictionaries repeat these.
 AREAS = {
     "lytton": [50.75, -122.0, 49.75, -120.5],
     "north-shore": [49.75, -123.75, 49.0, -122.25],

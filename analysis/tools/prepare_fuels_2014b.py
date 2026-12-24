@@ -3,7 +3,7 @@ grid, version 2014b (250 m, EPSG:3978). INTERNAL USE ONLY: the grid and every fi
 covered by the CFS "End-User Agreement for Digital Data" (internal use, no distribution), so this tool
 writes the grids OUTSIDE the repository and writes only a .dictionary.toml inside it.
 
-    python -I prepare_fuels_2014b.py <raw folder> <internal folder> <examples/heatwave-fires/data> [<2014b .tif>]
+    python -I prepare_fuels_2014b.py <raw folder> <internal folder> <data folder> [<2014b .tif>]
 
     raw folder       the folder fetch_open.py fills (manifest.json beside it); the zip in
                      nrcan-fbp-fuels-2014b/ is read from there unless a .tif is given
@@ -118,7 +118,7 @@ def main():
                       "satellite land cover and inventories of about 2011 or earlier; it shows no slash or C-6, and its one "
                       "mixedwood class is run as M-1/M-2 at 50% conifer (a decision). EPSG:3978 (NAD83) is taken as WGS 84, "
                       "about 1 m apart here."),
-        }, {"by": "examples/heatwave-fires/tools/prepare_fuels_2014b.py",
+        }, {"by": "analysis/tools/prepare_fuels_2014b.py",
             "resampling": "the 250 m cell holding the patch center (EPSG:3978 to UTM 10N through lcc.py and utm.py), recoded to the model's codes",
             "output_sha256": sha},
             pw.source_entries(manifest, ["nrcan-fbp-fuels-2014b/National_FBP_Fueltypes_version2014b.zip",

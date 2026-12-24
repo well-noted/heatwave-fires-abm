@@ -8,7 +8,7 @@ license = "CC BY 4.0: (c) ESA WorldCover project 2021 / Contains modified Copern
 error = "WorldCover v200's reported global overall accuracy is about 77% (to verify against the v200 validation report); majority resampling to 100 m drops small patches of any class."
 
 [derived]
-by = "examples/heatwave-fires/tools/prepare_world.py"
+by = "analysis/tools/prepare_world.py"
 resampling = "majority of source cells (pixel-is-area centers) inside each patch, ties to the lowest code"
 output_sha256 = "2a28b5626cf97939b9225fce5b3be36207ae92042940a0e03aa97083b2b37ba4"
 
