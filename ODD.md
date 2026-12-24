@@ -2,7 +2,7 @@
 
 Author: Thomas Tuoti. Model version 1.0.0, revision 1, NetLogo 7.0.4. Model file: `heatwave-fires.nlogox`; its code is also in `src/code.nls` (the move tables are generated into the model file). Repository: <https://github.com/well-noted/heatwave-fires-abm>.
 
-This model description follows the full level of OMF's ODD protocol, a standard format for describing models (DOI: [TBD]; [TBD]). The standard is still a draft, so its DOI and the publication announcing it are not yet available. The description is comprised of seven elements. The first three provide an Overview of the model's purpose, questions, validation criteria, state variables, processes, and scales. The 4th element, Design Concepts, lists important concepts underlying the model's design; it is meant to make sure these concepts are addressed explicitly. The remaining three elements include the Details about the model's initialization, input data representing external drivers, and the details of the submodels implementing the model's processes; they are meant to provide full transparency and enable replicability.
+This model description follows the full level of OMF's ODD protocol, a standard format for describing models (the standard is a draft dated 1 November 2026 with no DOI yet; it builds on the ODD protocol of Grimm et al. 2020). The description is comprised of seven elements. The first three provide an Overview of the model's purpose, questions, validation criteria, state variables, processes, and scales. The 4th element, Design Concepts, lists important concepts underlying the model's design; it is meant to make sure these concepts are addressed explicitly. The remaining three elements include the Details about the model's initialization, input data representing external drivers, and the details of the submodels implementing the model's processes; they are meant to provide full transparency and enable replicability.
 
 **Terms.** *Input data* means external files of drivers that change over time. *Parameters* means the settings on the Interface (sliders, choosers, switches, and one input box).
 
@@ -388,7 +388,7 @@ Calls `add-fire` at the current hour on the clicked patch.
 
 ## Summary ODD
 
-A complete, detailed model description, following OMF's ODD (Overview, Design concepts, Details) protocol (Reference: [TBD]) is provided at [TBD].
+A complete, detailed model description, following OMF's ODD (Overview, Design concepts, Details) protocol (Reference: Grimm et al. 2020; the OMF draft has no DOI yet) is provided at https://github.com/well-noted/heatwave-fires-abm/blob/main/ODD.md (this file).
 
 The basic idea underlying the model is that the area burned after a heatwave depends on the weather that follows it, which can be tested by putting the same ignitions on the same ground under different summers' weather.
 
@@ -413,6 +413,7 @@ The main result is that the claim made in advance failed: in this model, with ER
 
 ## References
 
+- Grimm, V., Railsback, S. F., Vincenot, C. E., et al. (2020). The ODD protocol for describing agent-based and other simulation models: A second update to improve clarity, replication, and structural realism. *Journal of Artificial Societies and Social Simulation* 23(2): 7. doi:10.18564/jasss.4259
 - Anderson, S. and Chartrand, S. M. (2026). Extreme North American heatwaves in 1941 and 2021 drove widespread but contrasting impacts. *Communications Earth & Environment* 7:856. doi:10.1038/s43247-026-04055-0
 - Carroll, S. R. et al. (2020). The CARE Principles for Indigenous Data Governance. *Data Science Journal* 19: 43. doi:10.5334/dsj-2020-043
 - Finney, M. A. (2002). Fire growth using minimum travel time methods. *Canadian Journal of Forest Research* 32: 1420-1424.
